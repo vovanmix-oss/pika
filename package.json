@@ -1,0 +1,35 @@
+{
+  "name": "pika",
+  "version": "1.0.0",
+  "description": "Local GitHub AI Agent - monitors GitHub for #pika code/review tags and orchestrates Architect + Coder LLM toolchain",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/agent.ts",
+  "bin": {
+    "pika": "./src/agent.ts",
+    "pika-service": "./src/pika-service.ts"
+  },
+  "scripts": {
+    "start": "bun src/agent.ts",
+    "dev": "bun src/agent.ts",
+    "service": "bun src/pika-service.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun scripts/run-tests.ts",
+    "test:watch": "vitest",
+    "vitest": "vitest",
+    "postinstall": "bun run scripts/fetch-grammars.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/jsonwebtoken": "^9.0.6",
+    "@types/node": "^25.5.0",
+    "typescript": "^5.7.2",
+    "vitest": "^3.2.4"
+  },
+  "dependencies": {
+    "jsonwebtoken": "^9.0.2",
+    "openai": "^4.0.0",
+    "web-tree-sitter": "^0.20.8",
+    "zod": "^3.22.4"
+  }
+}
