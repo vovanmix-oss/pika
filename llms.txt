@@ -1,0 +1,21 @@
+# Pika
+
+> Local, fail-closed GitHub AI Agent daemon (Bun + TypeScript) receiving signed GitHub webhooks for `#pika code` and `#pika review` tags on Issues and Pull Requests.
+
+## Entrypoints
+- `bun start` — start webhook daemon (bound to `127.0.0.1` by default)
+- `bun run service install|uninstall|restart|update|reset <workspace>` — macOS `launchd` service CLI
+
+## Security Model
+- Fail-closed HMAC-SHA256 verification (`x-hub-signature-256`) using `crypto.timingSafeEqual`
+- Strict `PIKA_ALLOWLIST` and optional `PIKA_REPO_ALLOWLIST`
+- `assertPathInWorkspace`, `assertSafeGitRef`, and strict 2-segment `owner/repo` `assertSafeRepoSlug`
+- macOS Seatbelt confinement for subprocess execution and secret scrubbing before `git push`
+
+## Required Env
+- `GITHUB_APP_ID`, `GITHUB_PRIVATE_KEY`, `GITHUB_WEBHOOK_SECRET`, `PIKA_ALLOWLIST`
+- Optional: `PIKA_REPO_ALLOWLIST`, `REVIEWER_API_BASE` / `LLM_API_BASE`, `PIKA_ENABLE_CLOUDFLARED=1`
+
+## Verification
+- `npm run typecheck` — TypeScript check (`tsc --noEmit`)
+- `npm test` — full test suite (`bun scripts/run-tests.ts` or `npx vitest run`)
