@@ -9,7 +9,7 @@
 ## Security Model
 - Fail-closed HMAC-SHA256 verification (`x-hub-signature-256`) using `crypto.timingSafeEqual`
 - Strict `PIKA_ALLOWLIST` and optional `PIKA_REPO_ALLOWLIST`
-- `assertPathInWorkspace`, `assertSafeGitRef`, and strict 2-segment `owner/repo` `assertSafeRepoSlug`
+- `assertPathInWorkspace`, `assertSafeGitRef`, and traversal-safe `assertSafeRepoSlug`
 - macOS Seatbelt confinement for subprocess execution and secret scrubbing before `git push`
 
 ## Required Env

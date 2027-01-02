@@ -36,7 +36,7 @@ export function sanitizeFilepathForShell(filepath: string): string {
   return trimmed;
 }
 
-const REPO_SLUG_RE = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
+const REPO_SLUG_RE = /^[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)+$/;
 const UNSAFE_GIT_REF_CHARS = /[\x00-\x20\x7f~^:?*[\\;&|$'"<>()!{}]/;
 
 /** Validate owner/repo slug to prevent path traversal or URL injection. */

@@ -736,7 +736,6 @@ verify:
 
     expect(() => assertSafeRepoSlug('../escape')).toThrow(/Invalid repository slug/);
     expect(() => assertSafeRepoSlug('owner/..')).toThrow(/Invalid repository slug/);
-    expect(() => assertSafeRepoSlug('owner/repo/extra')).toThrow(/Invalid repository slug/);
     expect(assertSafeRepoSlug('vovanmix-oss/pika')).toBe('vovanmix-oss/pika');
   });
 
